@@ -8,13 +8,13 @@ import nltk
 from datetime import datetime
 
 # For logging results into Google Sheets
-import gspread
-from oauth2client.service_account import ServiceAccountCredentials
+#import gspread
+#from oauth2client.service_account import ServiceAccountCredentials
 
-scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
-gc = gspread.authorize(creds)
-sheet = gc.open("ChatLogs").sheet1
+#scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+#creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
+#gc = gspread.authorize(creds)
+#sheet = gc.open("ChatLogs").sheet1
 
 # NLTK setup
 nltk.download('wordnet')
@@ -331,6 +331,7 @@ TEXT_TO_AVENUE = {
     "cultures": "culture",
     "events": "people",
     "systems": "technology",
+    "tech":"technology",
 
     "acoustics": "instruments_sound",
     "acoustic": "instruments_sound",
@@ -951,31 +952,31 @@ def chat():
 
             f"Here are some careers that may fit:"
         )
+#GOOGLE AUTHENTICATE PART 2
+#    timestamp = datetime.utcnow().isoformat()
+#
+ #   titles = ", ".join(
 
-    timestamp = datetime.utcnow().isoformat()
+  #      c["Job Title"]
 
-    titles = ", ".join(
+   #     for c in matched_careers
 
-        c["Job Title"]
+    #) if matched_careers else "No matches"
 
-        for c in matched_careers
+    #try:
 
-    ) if matched_careers else "No matches"
+    #    sheet.append_row([
 
-    try:
+     #       timestamp,
 
-        sheet.append_row([
+      #      user_input,
 
-            timestamp,
+       #     titles
+       # ])
 
-            user_input,
+ #   except Exception as e:
 
-            titles
-        ])
-
-    except Exception as e:
-
-        print(e)
+   #     print(e)
 
     return jsonify({
 
