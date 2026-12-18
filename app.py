@@ -8,13 +8,13 @@ import nltk
 from datetime import datetime
 
 # For logging results into Google Sheets
-#import gspread
-#from oauth2client.service_account import ServiceAccountCredentials
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 
-#scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
-#creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
-#gc = gspread.authorize(creds)
-#sheet = gc.open("ChatLogs").sheet1
+scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/auth/drive"]
+creds = ServiceAccountCredentials.from_json_keyfile_name("service_account.json", scope)
+gc = gspread.authorize(creds)
+sheet = gc.open("ChatLogs").sheet1
 
 # NLTK setup
 nltk.download('wordnet')
@@ -952,45 +952,28 @@ def chat():
 
             f"Here are some careers that may fit:"
         )
-#GOOGLE AUTHENTICATE PART 2
-#    timestamp = datetime.utcnow().isoformat()
-#
- #   titles = ", ".join(
+    # GOOGLE AUTHENTICATE PART 2
+    timestamp = datetime.utcnow().isoformat()
 
-  #      c["Job Title"]
+    titles = ", ".join(
+        c["Job Title"]
+        for c in matched_careers
+    ) if matched_careers else "No matches"
 
-   #     for c in matched_careers
-
-    #) if matched_careers else "No matches"
-
-    #try:
-
-    #    sheet.append_row([
-
-     #       timestamp,
-
-      #      user_input,
-
-       #     titles
-       # ])
-
- #   except Exception as e:
-
-   #     print(e)
+    try:
+        sheet.append_row([
+            timestamp,
+            user_input,
+            titles
+        ])
+    except Exception as e:
+        print(e)
 
     return jsonify({
-
-        "message":
-            message,
-
-        "careers":
-            matched_careers,
-
-        "all_matches":
-            match_lines,
-
-        "active_interest":
-            None
+        "message": message,
+        "careers": matched_careers,
+        "all_matches": match_lines,
+        "active_interest": None
     })
 
 if __name__ == "__main__":
